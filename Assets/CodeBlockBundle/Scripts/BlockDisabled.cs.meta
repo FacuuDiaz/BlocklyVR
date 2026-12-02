@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 068aab06d459bfd41ba48fa830178541
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - move: {fileID: 2100000, guid: 827a2eab70d053a46895e2aa4a72998d, type: 2}
+  - disableMove: {fileID: 2100000, guid: 56674261d53ad3c429afce1a916cc60d, type: 2}
+  - turnLeft: {fileID: 2100000, guid: 94b66963cd305f04aa76190f62497f8f, type: 2}
+  - disableTurnLeft: {fileID: 2100000, guid: 6e60756b5b7437b4db19d04b72dccc16, type: 2}
+  - turnRight: {fileID: 2100000, guid: f9c94b4005aca2744a9c00f903fcf08c, type: 2}
+  - disableTurnRight: {fileID: 2100000, guid: 712991fb666cdf942a2d120b21b05cf1, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

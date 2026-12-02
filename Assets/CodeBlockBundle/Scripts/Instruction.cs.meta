@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 26c208d65eb230940bbdb4571e014ffc
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - parent: {instanceID: 0}
+  - ActivateInstructions: {fileID: -6602204617773834765, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  - EliminateInstruction: {fileID: -6440901262970337223, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

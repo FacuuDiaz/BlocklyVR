@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 9b57a38da7b39084aa182962167e2e0d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - OnPressGripJoysticButton: {fileID: 4872159471584340512, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
