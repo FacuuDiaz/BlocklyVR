@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
-using static Movement;
-using static UnityEngine.GraphicsBuffer;
 
 public class PathMovement : MonoBehaviour
 {
@@ -21,7 +19,7 @@ public class PathMovement : MonoBehaviour
     public UnityEvent OnTerminated;
 
     private int indexActions = 0;
-    public enum State { IDLE, PLAYER_MUST_MOVE, PLAYER_MOVING, PLAYER_STOP_MOVING, PLAYER_MUST_ROTATE, PLAYER_ROTATING, PLAYER_STOP_ROTATING, STOPPED }
+    public enum State { IDLE, PLAYER_MUST_MOVE, PLAYER_MOVING, PLAYER_STOP_MOVING, PLAYER_MUST_ROTATE, PLAYER_ROTATING, PLAYER_STOP_ROTATING, STOPPED, FINISHED }
     public static State state = State.IDLE;
 
     public enum ActionsAvailables { Stop, Move, TurnRight, TurnLeft }
@@ -30,9 +28,7 @@ public class PathMovement : MonoBehaviour
     public Transform GetNextTargetNode(Transform node)
     {
         Node script = node.gameObject.GetComponent<Node>();
-        //print("current orientation: " + orientation);
         Transform nextTargetPoint = script.GetNextPoint(orientation);
-        //print("Next Target Detail: " + nextTargetPoint);
         return nextTargetPoint;
     }
 
@@ -41,7 +37,6 @@ public class PathMovement : MonoBehaviour
         if (node != null)
         {
             currentNode = node;
-            //print("Actualizando el nuevo nodo, ahora el nodo actual va a ser :" + node.gameObject.name);
         }
     }
 
@@ -57,7 +52,6 @@ public class PathMovement : MonoBehaviour
             orientation--;
             orientation = ((orientation % 4) + 4) % 4;
         }
-        //print("Actualizando la orientacion, ahora la oeintacion actual va a ser: " + orientation);
     }
 
     public void ResetProgram()
@@ -74,7 +68,6 @@ public class PathMovement : MonoBehaviour
         transform.rotation = initialNode.transform.rotation;
         if (BuildPath.currentFinalLevel == 2)
         {
-            print("Entro en la rotacion del nivel 2");
             transform.rotation = new Quaternion(0, 0.707106829f, 0, 0.707106829f);
             transform.eulerAngles = new Vector3(0, 90, 0);
         }
@@ -90,7 +83,7 @@ public class PathMovement : MonoBehaviour
     private ActionsAvailables GetAction()
     {
         try
-        {  // print("indice Actions: "+indexActions);
+        {
             currentAction = Actions[indexActions];
             indexActions++;
             return currentAction;
@@ -105,7 +98,6 @@ public class PathMovement : MonoBehaviour
     private State NextAction()
     {
         ActionsAvailables action = GetAction();
-        print(action);
         if (action ==  ActionsAvailables.Move)
         {
             return State.PLAYER_MUST_MOVE;
@@ -128,29 +120,22 @@ public class PathMovement : MonoBehaviour
         {
             case State.IDLE:
                 state = NextAction();
-                //print("current state: " + state);
-                //print("idle state");
                 break;
             case State.PLAYER_MUST_MOVE:
-                //print("must move state");
                 Transform newTarget = GetNextTargetNode(currentNode);
                 if (newTarget != null)
                 {
                     UpdateCurrentNode(newTarget);
-                    //print("newTarget: " + newTarget.gameObject.name);
                     PlayerMovement.targetPoint = newTarget;
                     PlayerMovement.startMovement();
                 }
                 state = State.PLAYER_MOVING;
                 break;
             case State.PLAYER_MOVING:
-                //print("player moving state");
                 if (PlayerMovement.state == PlayerMovement.State.IDLE) state = State.PLAYER_STOP_MOVING;
                 break;
             case State.PLAYER_STOP_MOVING:
-                //print("player stop moving");
                 state = NextAction();
-                //print("current state: " + state);
                 break;
             case State.PLAYER_MUST_ROTATE:
                 UpdateOrientationPlayer(currentAction);
@@ -186,7 +171,6 @@ public class PathMovement : MonoBehaviour
     void Start()
     {
         OnStart.Invoke();
-        //print("entro con el target en: " + currentNode.gameObject.name + " CON ORIENTACION EN: "+ orientation);
 
     }
     private void OnEnable()
@@ -196,15 +180,9 @@ public class PathMovement : MonoBehaviour
     }
     void Update()
     {
-/*        print("------------------------------");
-        foreach (ActionsAvailables i in Actions){
-            print("Esta es la proxima accion"+i);
-        }
-        print("******************************");*/
         switch (state)
         {
             case State.IDLE:
-                //print("idle update");
                 NextState();
                 break;
             case State.PLAYER_MUST_MOVE:
@@ -213,7 +191,6 @@ public class PathMovement : MonoBehaviour
             case State.PLAYER_MOVING:
                 if (PlayerMovement.state == PlayerMovement.State.IDLE)
                 {
-                    //print("entro en el next state del update player moving");
                     NextState();
                 }
                 break;
@@ -226,7 +203,6 @@ public class PathMovement : MonoBehaviour
             case State.PLAYER_ROTATING:
                 if (PlayerRotation.state == PlayerRotation.State.IDLE)
                 {
-                   // print("entro en el next state del update player rotating");
                     NextState();
                 }
                 break;
@@ -234,6 +210,10 @@ public class PathMovement : MonoBehaviour
                 NextState();
                 break;
             case State.STOPPED:
+                // Pasar a FINISHED ANTES de invocar los eventos: antes se quedaba en STOPPED
+                // y OnComplete/OnFailed se disparaban en cada frame. Si un listener llama a
+                // ResetProgram (IDLE), ese valor se respeta.
+                state = State.FINISHED;
                 if (currentNode == finalNode)
                 {
                     OnComplete.Invoke();
@@ -242,7 +222,6 @@ public class PathMovement : MonoBehaviour
                 }
                 else
                 {
-                    print("No llego");
                     OnFailed.Invoke();
                 }
                 break;

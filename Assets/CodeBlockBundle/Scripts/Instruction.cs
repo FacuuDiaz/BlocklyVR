@@ -10,10 +10,18 @@ public class Instruction : MonoBehaviour
     [SerializeField] private InputActionReference EliminateInstruction;
     public static GameObject gameobjectGrabbed;
 
-    private void Start()
+    // Suscribir en OnEnable y desuscribir en OnDisable evita callbacks sobre
+    // objetos destruidos (MissingReferenceException) al borrar bloques o cambiar de escena.
+    private void OnEnable()
     {
-        ActivateInstructions.action.performed += ReactivateColliders;
-        EliminateInstruction.action.performed += DeleteInstruction;
+        if (ActivateInstructions != null) ActivateInstructions.action.performed += ReactivateColliders;
+        if (EliminateInstruction != null) EliminateInstruction.action.performed += DeleteInstruction;
+    }
+
+    private void OnDisable()
+    {
+        if (ActivateInstructions != null) ActivateInstructions.action.performed -= ReactivateColliders;
+        if (EliminateInstruction != null) EliminateInstruction.action.performed -= DeleteInstruction;
     }
 
     public void SetCurrentGOGrabbed(GameObject go) { gameobjectGrabbed = go; }
@@ -22,17 +30,9 @@ public class Instruction : MonoBehaviour
 
     public void ReactivateColliders(InputAction.CallbackContext obj)
     {
-        print("Entro en la accion");
         GetComponent<SetLockPosition>().ChangeCollidersChildren();
-        try
-        {
-            LockInstructionPosition script = GetComponent<LockInstructionPosition>();
-            script.finish = true;
-        }
-        catch
-        {
-            print("This object no have LockPosition Script");
-        }
+        LockInstructionPosition script = GetComponent<LockInstructionPosition>();
+        if (script != null) script.finish = true;
         foreach (LockInstructionPosition s in transform.GetChild(1).gameObject.GetComponentsInChildren<LockInstructionPosition>()) { 
             Destroy(s);
         }
@@ -47,10 +47,14 @@ public class Instruction : MonoBehaviour
     {
         try
         {
-            if (gameobjectGrabbed == null) return;
+            // Todas las instancias reciben el evento; solo la instancia agarrada debe
+            // procesarlo. Si no, con N bloques el borrado (y el corrimiento de
+            // posiciones) se ejecutaba N veces.
+            if (gameobjectGrabbed == null || gameobjectGrabbed != gameObject) return;
             GameObject parent = gameobjectGrabbed.GetComponent<Instruction>().parent;
             int posDeleted = gameobjectGrabbed.GetComponent<Instruction>().position;
             Destroy(gameobjectGrabbed);
+            gameobjectGrabbed = null;
             if (parent == null) return;
             Transform childs = parent.transform.GetChild(1);
             Instruction[] positions = childs.GetComponentsInChildren<Instruction>();
@@ -65,7 +69,7 @@ public class Instruction : MonoBehaviour
         }
         catch
         {
-            print("Not parent child found");
+            // El bloque no tiene padre o hijos: no hay nada que reordenar.
         }
     }
 

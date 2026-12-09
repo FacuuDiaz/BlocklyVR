@@ -13,9 +13,14 @@ public class HandController : MonoBehaviour
 
     [SerializeField] private InputActionReference OnPressGripButton;
     // Start is called before the first frame update
-    void Start()
+    private void OnEnable()
     {
-        OnPressGripButton.action.performed += OnPressGrip;
+        if (OnPressGripButton != null) OnPressGripButton.action.performed += OnPressGrip;
+    }
+
+    private void OnDisable()
+    {
+        if (OnPressGripButton != null) OnPressGripButton.action.performed -= OnPressGrip;
     }
 
     // Update is called once per frame

@@ -10,9 +10,14 @@ public class AdjustUI : MonoBehaviour
     public float height = 1.5f;
     [SerializeField] private InputActionReference repositionateButton;
 
-    private void Start()
+    private void OnEnable()
     {
-        repositionateButton.action.performed += OnRepositionate;
+        if (repositionateButton != null) repositionateButton.action.performed += OnRepositionate;
+    }
+
+    private void OnDisable()
+    {
+        if (repositionateButton != null) repositionateButton.action.performed -= OnRepositionate;
     }
 
 
@@ -28,6 +33,14 @@ public class AdjustUI : MonoBehaviour
 
     public void OnRepositionate(InputAction.CallbackContext obj)
     {
+        // El mismo click del joystick resetea un panel movido con GrabbableUIPanel.
+        // Si el panel estaba movido (o se acaba de resetear), el reset tiene prioridad.
+        GrabbableUIPanel panel = GetComponent<GrabbableUIPanel>();
+        if (panel != null && (panel.IsDisplaced || panel.LastResetFrame == Time.frameCount))
+        {
+            panel.ResetToHome();
+            return;
+        }
         RepositionMenu();
     }
 }

@@ -699,9 +699,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Existe un delimitador rojo que marca una posicion hacia cual el personaje
-    puede avanzar. Este mismo determina los pasos necesarios que se van a realizar.
-    \n\n\n\n"
+  m_Text: "Existe un delimitador rojo que marca una posici\xF3n hacia la cual el personaje puede avanzar. Este determina los pasos necesarios que se van a realizar. \n\n\n\n"
 --- !u!222 &286664249
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1210,8 +1208,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Si dejas las instrucciones sin apilar el programa no se va a ejecutar dado
-    a que no encuentra una unica instruccion principal
+  m_Text: "Si dej\xE1s las instrucciones sin apilar, el programa no se va a ejecutar, ya que no encuentra una \xFAnica instrucci\xF3n principal."
 --- !u!222 &471224764
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1807,8 +1804,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\xA1\xA1Casi lo logras!!\nRevisa el programa principal por si no te falto
-    unir mas bloques para su correcto funcionamiento"
+  m_Text: "\xA1\xA1Casi lo logr\xE1s!!\nRevis\xE1 el programa principal por si te falt\xF3 unir m\xE1s bloques para su correcto funcionamiento."
 --- !u!222 &631642253
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2121,6 +2117,26 @@ MonoBehaviour:
         m_Processors: 
         m_Groups: 
         m_Action: Rotation
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  m_TrackingStateInput:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Tracking State
+      m_Type: 0
+      m_ExpectedControlType: Integer
+      m_Id: 62fda123-b84c-4b20-9d40-e6abfdea38f1
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 817944d2-870b-4a64-8a93-a7be9217ff34
+        m_Path: <XRHMD>/trackingState
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Tracking State
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
@@ -2925,8 +2941,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Se Encarga de efectuar un movimiento hacia adelante hasta el siguiente
-    delimitador
+  m_Text: "Se encarga de efectuar un movimiento hacia adelante hasta el siguiente delimitador."
 --- !u!222 &981525573
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3532,6 +3547,18 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 8248158260566104461, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_IsTrackedAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Is Tracked
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 0b8f170e-1969-4c39-b60c-cd1d984fd9cc
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 1
+    m_Reference: {fileID: 0}
   m_TrackingStateAction:
     m_UseReference: 1
     m_Action:
@@ -3616,6 +3643,25 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 71106601250685021, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_UIScrollAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: UI Scroll
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 626b91d3-0583-47f4-9754-15f22e66069d
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: d9bf769f-d4ba-4314-977f-3df6080a271f
+        m_Path: <XRController>{LeftHand}/{Primary2DAxis}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: UI Scroll
+        m_Flags: 0
+    m_Reference: {fileID: 0}
   m_HapticDeviceAction:
     m_UseReference: 1
     m_Action:
@@ -3640,6 +3686,17 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -7363382999065477798, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_DirectionalAnchorRotationAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Directional Anchor Rotation
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: c9e0dfe3-ad1f-49a3-8075-616ad89bf47d
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_TranslateAnchorAction:
     m_UseReference: 1
     m_Action:
@@ -3652,6 +3709,28 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 7779212132400271959, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_ScaleToggleAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Toggle
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: d4a7f573-d069-48b5-9d6f-1da4ecc2f422
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
+  m_ScaleDeltaAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Delta
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 2d32d63d-a92c-49ec-8f43-e1262caa93f0
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_ButtonPressPoint: 0.5
 --- !u!1 &1182220231
 GameObject:
@@ -4684,8 +4763,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Para poder ejecutar un conjunto de instrucciones, se tiene que apilar las
-    instrucciones que se quiere ejecutar
+  m_Text: "Para poder ejecutar un conjunto de instrucciones, ten\xE9s que apilar las instrucciones que quer\xE9s ejecutar."
 --- !u!222 &1214610222
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5094,7 +5172,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Une los bloques de codigo para hacer un programa que cumpla con el objetivo
+  m_Text: "Un\xED los bloques de c\xF3digo para hacer un programa que cumpla con el objetivo."
 --- !u!222 &1311619378
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5174,7 +5252,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Desafio
+  m_Text: "Desaf\xEDo"
 --- !u!222 &1375780450
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5563,7 +5641,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Intenta Nuevamente
+  m_Text: "Intent\xE1 nuevamente"
 --- !u!222 &1525587816
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5760,7 +5838,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114572760305092708, guid: fb976957d2223437da1871ccd92a2a20, type: 3}
       propertyPath: m_Text
-      value: Ejecutar Programa
+      value: "Ejecutar programa"
       objectReference: {fileID: 0}
     - target: {fileID: 114946815639799310, guid: fb976957d2223437da1871ccd92a2a20, type: 3}
       propertyPath: m_Colors.m_NormalColor.b
@@ -6639,6 +6717,18 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 5101698808175986029, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_IsTrackedAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Is Tracked
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: d02e86f6-7ed0-4ae6-a0a4-2bc6e74af412
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 1
+    m_Reference: {fileID: 0}
   m_TrackingStateAction:
     m_UseReference: 1
     m_Action:
@@ -6723,6 +6813,25 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -5908353012961274365, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_UIScrollAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: UI Scroll
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: afe98cfb-cf78-4fd6-880b-e1b434701e9b
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 9c415969-8046-405c-846d-decd023160d3
+        m_Path: <XRController>{RightHand}/{Primary2DAxis}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: UI Scroll
+        m_Flags: 0
+    m_Reference: {fileID: 0}
   m_HapticDeviceAction:
     m_UseReference: 1
     m_Action:
@@ -6747,6 +6856,17 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -5913262927076077117, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_DirectionalAnchorRotationAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Directional Anchor Rotation
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: b473289f-ce7d-4e60-ad63-a1b28ff276da
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_TranslateAnchorAction:
     m_UseReference: 1
     m_Action:
@@ -6759,6 +6879,28 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 875253871413052681, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_ScaleToggleAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Toggle
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 08847964-1a27-4628-a9a0-2302126c39e3
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
+  m_ScaleDeltaAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Delta
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 2b7e8e97-3f63-4ab3-a2a0-e39eb729be7d
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_ButtonPressPoint: 0.5
 --- !u!1 &1808535954
 GameObject:
@@ -6910,7 +7052,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Intenta llegar al Arbol
+  m_Text: "Intent\xE1 llegar al \xE1rbol"
 --- !u!222 &1855025888
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7231,7 +7373,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "El Bloque de c\xF3digo"
+  m_Text: "El bloque de c\xF3digo"
 --- !u!222 &1918555608
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7611,10 +7753,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Pudiste completar el Tutorial Correctamente.
-
-    Continua asi y podras
-    completar el desafio principal exitosamente'
+  m_Text: "Pudiste completar el tutorial correctamente.\nSegu\xED as\xED y vas a poder completar el desaf\xEDo principal con \xE9xito."
 --- !u!222 &2105277404
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9456,7 +9595,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114572760305092708, guid: fb976957d2223437da1871ccd92a2a20, type: 3}
       propertyPath: m_Text
-      value: Salir del Tutorial
+      value: "Salir del tutorial"
       objectReference: {fileID: 0}
     - target: {fileID: 114946815639799310, guid: fb976957d2223437da1871ccd92a2a20, type: 3}
       propertyPath: m_Colors.m_NormalColor.b
@@ -9775,6 +9914,7 @@ GameObject:
   - component: {fileID: 2495958159942370707}
   - component: {fileID: 2495958159942370709}
   - component: {fileID: 2495958159942370710}
+  - component: {fileID: 1980985287}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -9782,6 +9922,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1980985287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2495958159942370708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 125bd88f41786bf5682c24506520b76e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minDistance: 0.6
+  maxDistance: 2.5
+  pushPullSpeed: 1
+  stickDeadzone: 0.2
+  followSharpness: 15
 --- !u!114 &2495958159942370709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10626,10 +10783,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Este tutorial tiene como objetivo explicar el funcionamiento del movimiento
-    del usuario. Para ello se busca completar un desafio al finalizar la guia.
-
-    Exitos'
+  m_Text: "Este tutorial tiene como objetivo explicar el funcionamiento del movimiento del usuario. Para ello, se busca completar un desaf\xEDo al finalizar la gu\xEDa.\n\xA1\xC9xitos!"
 --- !u!114 &2537212169112242344
 MonoBehaviour:
   m_ObjectHideFlags: 0

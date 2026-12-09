@@ -1,63 +1,45 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BuildTutorialPath : MonoBehaviour
 {
-    public Dictionary<string, PathTutorialMovement.TutorialActionsAvailables> Asociations = new Dictionary<string, PathTutorialMovement.TutorialActionsAvailables>();
     public GameObject player;
     public Transform resetNode;
-    private void Start()
-    {
-        Asociations.Add("Move", PathTutorialMovement.TutorialActionsAvailables.Move);
-        Asociations.Add("TurnLeft", PathTutorialMovement.TutorialActionsAvailables.TurnLeft);
-        Asociations.Add("TurnRight", PathTutorialMovement.TutorialActionsAvailables.TurnRight);
-        Asociations.Add("Stop", PathTutorialMovement.TutorialActionsAvailables.Stop);
-    }
 
     private Transform GetInstructionParents(GameObject go) => go.transform.GetChild(1);
 
     public void BuildPlayerPath()
     {
-        GameObject MainObjects = GameObject.FindGameObjectWithTag("MainCodeblock");
-        Transform myObject;
-        GameObject AlternativeObject=null;
-        print("Esta es la preparacion del camino");
-        print(MainObjects);
-        if (MainObjects == null)
+        GameObject mainObject = GameObject.FindGameObjectWithTag("MainCodeblock");
+        if (mainObject == null)
+            mainObject = GameObject.FindGameObjectWithTag("Codeblock");
+        if (mainObject == null)
         {
-            AlternativeObject = GameObject.FindGameObjectWithTag("Codeblock");
-            if (AlternativeObject == null) return;
-            myObject = GetInstructionParents(AlternativeObject);
-        }
-        else
-        {
-            myObject = GetInstructionParents(MainObjects);
+            Debug.LogWarning("[BuildTutorialPath] No hay bloque principal para construir el camino.");
+            return;
         }
 
-        PathTutorialMovement.TutorialActions = new PathTutorialMovement.TutorialActionsAvailables[myObject.childCount + 1];
-        if (MainObjects != null)
+        var actions = new List<PathTutorialMovement.TutorialActionsAvailables>();
+        AddAction(actions, mainObject);
+
+        if (mainObject.transform.childCount > 1)
         {
-            PathTutorialMovement.TutorialActions[0] = Asociations[MainObjects.name.Split("(")[0]];
-        }
-        else
-        {
-            PathTutorialMovement.TutorialActions[0] = Asociations[AlternativeObject.name.Split("(")[0]];
-        }
-        for (int index = 0; index < myObject.childCount; index++)
-        {
-            GameObject instruction = myObject.GetChild(index).gameObject;
-            print("instruction: " + instruction);
-            print("asociation: " + Asociations[instruction.name.Split("(")[0]]);
-            PathTutorialMovement.TutorialActions[index + 1] = Asociations[instruction.name.Split("(")[0]];
+            Transform children = GetInstructionParents(mainObject);
+            for (int index = 0; index < children.childCount; index++)
+                AddAction(actions, children.GetChild(index).gameObject);
         }
 
-        for (int i = 0; i < PathTutorialMovement.TutorialActions.Length; i++)
-        {
-            print("next action: "+ PathTutorialMovement.TutorialActions[i]);
-        }
-
+        PathTutorialMovement.TutorialActions = actions.ToArray();
     }
+
+    private static void AddAction(List<PathTutorialMovement.TutorialActionsAvailables> actions, GameObject block)
+    {
+        if (InstructionNames.TryParse(block.name, out PathTutorialMovement.TutorialActionsAvailables action))
+            actions.Add(action);
+        else
+            Debug.LogWarning($"[BuildTutorialPath] Bloque '{block.name}' no corresponde a ninguna instrucción; se ignora.");
+    }
+
     public void ResetPlayer()
     {
         player.transform.position = resetNode.position;
@@ -65,16 +47,8 @@ public class BuildTutorialPath : MonoBehaviour
 
     public void ResetGlobalActionsMovements()
     {
-        try
-        {
-            for (int i = 0; i <= PathTutorialMovement.TutorialActions.Length; i++)
-            {
-                PathTutorialMovement.TutorialActions[i] = PathTutorialMovement.TutorialActionsAvailables.Stop;
-            }
-        }
-        catch
-        {
-            print("Entro al Catch con i: ");
-        }
+        if (PathTutorialMovement.TutorialActions == null) return;
+        for (int i = 0; i < PathTutorialMovement.TutorialActions.Length; i++)
+            PathTutorialMovement.TutorialActions[i] = PathTutorialMovement.TutorialActionsAvailables.Stop;
     }
 }

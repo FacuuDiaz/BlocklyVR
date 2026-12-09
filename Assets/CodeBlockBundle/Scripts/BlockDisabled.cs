@@ -1,10 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BlockDisabled : MonoBehaviour
 {
-    // Start is called before the first frame update
     [SerializeField] private Material move;
     [SerializeField] private Material disableMove;
     [SerializeField] private Material turnLeft;
@@ -12,41 +9,38 @@ public class BlockDisabled : MonoBehaviour
     [SerializeField] private Material turnRight;
     [SerializeField] private Material disableTurnRight;
 
-    // Update is called once per frame
+    private BoxCollider col;
+    private Renderer render;
+
+    private void Awake()
+    {
+        col = GetComponent<BoxCollider>();
+        render = GetComponentInChildren<Renderer>();
+    }
+
     void Update()
     {
-        BoxCollider col = GetComponent<BoxCollider>();
-        Renderer render = GetComponentInChildren<Renderer>();
-        string name = this.gameObject.name.Split(" ")[0];
-        if (!col.enabled){
-            switch (name)
-            {
-                case "Avanzar":
-                    render.material = disableMove;   
-                    break;
-                case "RotarDerecha":
-                    render.material = disableTurnRight;
-                    break;
-                case "RotarIzquierda":
-                    render.material = disableTurnLeft;
-                    break;
-            }
-        }
-        else
+        if (col == null || render == null) return;
+
+        // Se normaliza el nombre: antes solo reconocía los nombres en español
+        // (Avanzar/RotarDerecha/RotarIzquierda), pero las escenas los renombran
+        // a Move/TurnLeft/TurnRight y el material de deshabilitado nunca se aplicaba.
+        bool enabledBlock = col.enabled;
+        Material target = null;
+        switch (InstructionNames.Normalize(gameObject.name))
         {
-            switch (name)
-            {
-                case "Avanzar":
-                    render.material = move;
-                    break;
-                case "RotarDerecha":
-                    render.material = turnRight;
-                    break;
-                case "RotarIzquierda":
-                    render.material = turnLeft;
-                    break;
-            }
+            case InstructionNames.Move:
+                target = enabledBlock ? move : disableMove;
+                break;
+            case InstructionNames.TurnRight:
+                target = enabledBlock ? turnRight : disableTurnRight;
+                break;
+            case InstructionNames.TurnLeft:
+                target = enabledBlock ? turnLeft : disableTurnLeft;
+                break;
         }
 
+        if (target != null && render.sharedMaterial != target)
+            render.sharedMaterial = target;
     }
 }

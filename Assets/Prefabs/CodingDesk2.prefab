@@ -2430,7 +2430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Izquierda
+  m_text: "Rotar izquierda"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2814,7 +2814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Derecha
+  m_text: "Rotar derecha"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4274,7 +4274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1306240458099756353, guid: fc895b766fdcc7a45a6d3ddb9a3b96ae, type: 3}
       propertyPath: m_text
-      value: Rotar Izquierda
+      value: "Rotar izquierda"
       objectReference: {fileID: 0}
     - target: {fileID: 1957095587183549212, guid: fc895b766fdcc7a45a6d3ddb9a3b96ae, type: 3}
       propertyPath: m_Name

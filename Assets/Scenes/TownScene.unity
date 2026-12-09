@@ -12401,7 +12401,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Editar Codigo
+  m_Text: "Editar c\xF3digo"
 --- !u!222 &84373789
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13803,7 +13803,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Tenes que llegar al auto rojo estacionado, pasando por la calle de la playa
+  m_Text: "Ten\xE9s que llegar al auto rojo estacionado, pasando por la calle de la playa."
 --- !u!222 &90958687
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -25504,6 +25504,18 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 8248158260566104461, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_IsTrackedAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Is Tracked
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: bc539939-0bfd-41ca-b276-61eeaca420e6
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 1
+    m_Reference: {fileID: 0}
   m_TrackingStateAction:
     m_UseReference: 1
     m_Action:
@@ -25588,6 +25600,25 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 71106601250685021, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_UIScrollAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: UI Scroll
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: ee76c755-44bd-40e2-8253-fe7fc37347cc
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 3d9c475e-1008-4318-a50e-d211714c9c80
+        m_Path: <XRController>{LeftHand}/{Primary2DAxis}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: UI Scroll
+        m_Flags: 0
+    m_Reference: {fileID: 0}
   m_HapticDeviceAction:
     m_UseReference: 1
     m_Action:
@@ -25612,6 +25643,17 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -7363382999065477798, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_DirectionalAnchorRotationAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Directional Anchor Rotation
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 1326e3c0-8cf0-412e-99ab-d7a502599ecf
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_TranslateAnchorAction:
     m_UseReference: 1
     m_Action:
@@ -25624,6 +25666,28 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 7779212132400271959, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_ScaleToggleAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Toggle
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 0ac384a5-26fb-4c6b-977b-6df4449391d7
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
+  m_ScaleDeltaAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Delta
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: d17ceb36-d9ae-47ef-863e-c15ab0403224
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_ButtonPressPoint: 0.5
 --- !u!1001 &163286515
 PrefabInstance:
@@ -43770,10 +43834,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Tenes que llegar al arbol
-
-
-'
+  m_Text: "Ten\xE9s que llegar al \xE1rbol\n\n"
 --- !u!222 &268579616
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -72069,7 +72130,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Avanza hasta el gimnasio
+  m_Text: "Avanz\xE1 hasta el gimnasio"
 --- !u!222 &445299285
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -77192,6 +77253,18 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 8248158260566104461, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_IsTrackedAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Is Tracked
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 3b85dfe4-ba33-4429-b997-f10b4e10fefc
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 1
+    m_Reference: {fileID: 0}
   m_TrackingStateAction:
     m_UseReference: 1
     m_Action:
@@ -77276,6 +77349,25 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 71106601250685021, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_UIScrollAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: UI Scroll
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 4f98ebed-c4c2-4b9c-abcf-421c645c3ea0
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 170c28a5-e998-4039-a09e-d758000a8009
+        m_Path: <XRController>{LeftHand}/{Primary2DAxis}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: UI Scroll
+        m_Flags: 0
+    m_Reference: {fileID: 0}
   m_HapticDeviceAction:
     m_UseReference: 1
     m_Action:
@@ -77300,6 +77392,17 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -7363382999065477798, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_DirectionalAnchorRotationAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Directional Anchor Rotation
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 2446e3a9-efe0-4dbe-a58a-859de5668793
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_TranslateAnchorAction:
     m_UseReference: 1
     m_Action:
@@ -77312,6 +77415,28 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 7779212132400271959, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_ScaleToggleAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Toggle
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 65b59ef5-36bf-453f-88dd-d8c1e9ece155
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
+  m_ScaleDeltaAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Delta
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: c38dd48d-2a86-4fe6-a3c0-64c065476909
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_ButtonPressPoint: 0.5
 --- !u!4 &470685744 stripped
 Transform:
@@ -81779,17 +81904,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Pudiste completar el desafio correctamente. Encontraste el gimnasio y
-    sabes una ruta para volver a tu casa, ahora estas listo para cuando el gimnasio
-    vuelva a abrir poder ubicarte en tu barrio para no perderte.
-
-    Espero que
-    hayas disfrutado este desafio, aprendiendo nuevas estrategias de resolucion de
-    problemas de manera mas inmersiva. Espero que sigas podiendo resolver problemas
-    mucho mas desafiantes y complejos de ahora en adelante. Te deseo lo mejor!
-
-    Muchas
-    Gracias!!'
+  m_Text: "Pudiste completar el desaf\xEDo correctamente. Encontraste el gimnasio y sab\xE9s una ruta para volver a tu casa. Ahora est\xE1s listo para ubicarte en tu barrio y no perderte cuando el gimnasio vuelva a abrir.\nEspero que hayas disfrutado este desaf\xEDo y aprendido nuevas estrategias de resoluci\xF3n de problemas de una manera m\xE1s inmersiva. Espero que sigas pudiendo resolver problemas mucho m\xE1s desafiantes y complejos de ahora en adelante. \xA1Te deseo lo mejor!\n\xA1\xA1Muchas gracias!!"
 --- !u!222 &495975982
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -95512,23 +95627,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Contexto:
-
-    Tus padres hicieron un recorrido inicial para llegar al
-    gimnasio, sin embargo eso no quiere decir que sea el mejor, pero como no sabes
-    bien la ubicacion del gimnasio vas a tener que seguir por el camino especificado.
-
-    Objetivo:
-
-
-
-
-
-    Aclaracion:
-
-    La
-    cantidad de movimientos estan limitados por los cuadrados rojos, estos delimitan
-    con los nodos proximos'
+  m_Text: "Contexto:\nTus padres hicieron un recorrido inicial para llegar al gimnasio. Eso no quiere decir que sea el mejor, pero como no sab\xE9s bien d\xF3nde queda el gimnasio, vas a tener que seguir el camino especificado.\nObjetivo:\n\n\n\n\nAclaraci\xF3n:\nLa cantidad de movimientos est\xE1 limitada por los cuadrados rojos, que delimitan los nodos pr\xF3ximos."
 --- !u!222 &589422781
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -113704,6 +113803,26 @@ MonoBehaviour:
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
+  m_TrackingStateInput:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Tracking State
+      m_Type: 0
+      m_ExpectedControlType: Integer
+      m_Id: 55c864b3-c5d3-4641-b1e3-7d8c876636b8
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 741586b3-a74b-429d-a569-d41cd06ccf8f
+        m_Path: <XRHMD>/trackingState
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Tracking State
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
   m_PositionAction:
     m_Name: 
     m_Type: 0
@@ -129036,7 +129155,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: " \xA1Nivel Completado!"
+  m_Text: " \xA1Nivel completado!"
 --- !u!222 &796934896
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -137815,19 +137934,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 851025047}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3037050480901426092}
-        m_TargetAssemblyTypeName: Levels, Assembly-CSharp
-        m_MethodName: ChangeBuildingSceneDestroyingContext
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &851025047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164678,7 +164785,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Nivel Incompleto
+  m_Text: "Nivel incompleto"
 --- !u!222 &1013234965
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -178898,9 +179005,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Segun el codigo establecido no se pudo completar correctamente el programa,
-    verifica bien la logica del programa realizado para encontrar la falla al problema.
-    Verifica que no haya bloques sueltos por fuera del programa principal.
+  m_Text: "Seg\xFAn el c\xF3digo establecido, no se pudo completar correctamente el programa. Verific\xE1 bien la l\xF3gica del programa realizado para encontrar la falla. Revis\xE1 que no haya bloques sueltos por fuera del programa principal."
 --- !u!222 &1090611328
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -181206,23 +181311,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Contexto:
-
-    Perfecto!, ya sabes donde queda el gimnasio, sin embargo
-    te diste cuenta que podrias haber llegado de otra forma mas directa y sin caminar
-    tanto.  Busca la forma mas corta de llegar a tu casa
-
-    Objetivo:
-
-
-
-
-
-    Aclaracion:
-
-    La
-    cantidad de movimientos estan limitados por los cuadrados rojos, estos delimitan
-    con los nodos proximos'
+  m_Text: "Contexto:\n\xA1Perfecto! Ya sab\xE9s d\xF3nde queda el gimnasio, pero te diste cuenta de que podr\xEDas haber llegado de una forma m\xE1s directa y sin caminar tanto. Busc\xE1 la forma m\xE1s corta de llegar a tu casa.\nObjetivo:\n\n\n\n\nAclaraci\xF3n:\nLa cantidad de movimientos est\xE1 limitada por los cuadrados rojos, que delimitan los nodos pr\xF3ximos."
 --- !u!222 &1100837082
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -198132,6 +198221,18 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 5101698808175986029, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_IsTrackedAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Is Tracked
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 51b943d2-677a-42c3-bac2-de15f6b59a73
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 1
+    m_Reference: {fileID: 0}
   m_TrackingStateAction:
     m_UseReference: 1
     m_Action:
@@ -198216,6 +198317,25 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -5908353012961274365, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_UIScrollAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: UI Scroll
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: f8e9bd81-7bf7-44a2-9be9-f3481bc09139
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 26454283-8992-4505-b2d0-0eac04367e61
+        m_Path: <XRController>{RightHand}/{Primary2DAxis}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: UI Scroll
+        m_Flags: 0
+    m_Reference: {fileID: 0}
   m_HapticDeviceAction:
     m_UseReference: 1
     m_Action:
@@ -198240,6 +198360,17 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -5913262927076077117, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_DirectionalAnchorRotationAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Directional Anchor Rotation
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: feda8709-fa77-411f-8d0f-16e3b7d1a0f4
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_TranslateAnchorAction:
     m_UseReference: 1
     m_Action:
@@ -198252,6 +198383,28 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 875253871413052681, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  m_ScaleToggleAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Toggle
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: d4fe7ae7-ee3c-4f91-9d93-7de49a5323b5
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
+  m_ScaleDeltaAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scale Delta
+      m_Type: 0
+      m_ExpectedControlType: Vector2
+      m_Id: 56e7499a-0cba-4d09-98b9-d738884aff20
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+    m_Reference: {fileID: 0}
   m_ButtonPressPoint: 0.5
 --- !u!4 &1196303704 stripped
 Transform:
@@ -202948,22 +203101,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Contexto:
-
-    Como no encontraron indicaciones correctamente tus padres
-    fueron a averiguar a la playa por si alguien tiene indicaciones sobre el lugar,
-    ahi encontraron a alguien que los pudo guiar.
-
-    Objetivo:
-
-
-
-
-    Aclaracion:
-
-    La
-    cantidad de movimientos estan limitados por los cuadrados rojos, estos delimitan
-    con los nodos proximos'
+  m_Text: "Contexto:\nComo no encontraron indicaciones claras, tus padres fueron a averiguar a la playa por si alguien ten\xEDa informaci\xF3n sobre el lugar. Ah\xED encontraron a alguien que los pudo guiar.\nObjetivo:\n\n\n\nAclaraci\xF3n:\nLa cantidad de movimientos est\xE1 limitada por los cuadrados rojos, que delimitan los nodos pr\xF3ximos."
 --- !u!222 &1219055414
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -221932,7 +222070,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Desafio
+  m_Text: "Desaf\xEDo"
 --- !u!222 &1337728729
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -253338,23 +253476,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Contexto:
-
-    Encontraron un supermercado y la avenida que conecta con
-    el otro barrio, sin embargo encontraron el gimnasio en el camino antes de subir
-    la avenida al lado de una tienda de cafe
-
-    Objetivo:
-
-
-
-
-
-    Aclaracion:
-
-    La
-    cantidad de movimientos estan limitados por los cuadrados rojos, estos delimitan
-    con los nodos proximos'
+  m_Text: "Contexto:\nEncontraron un supermercado y la avenida que conecta con el otro barrio. Adem\xE1s, encontraron el gimnasio en el camino, antes de subir la avenida, al lado de una tienda de caf\xE9.\nObjetivo:\n\n\n\n\nAclaraci\xF3n:\nLa cantidad de movimientos est\xE1 limitada por los cuadrados rojos, que delimitan los nodos pr\xF3ximos."
 --- !u!222 &1515290141
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -264405,14 +264527,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Contexto:
-
-    Estas en una cuidad nueva y no conoces mucho sobre direcciones
-    pero tenes buena memoria. Tus padres te dijeron que encontraron un gimnasio cerca
-    de tu casa pero esta cerrado el dia de hoy, sin embargo queres ir a buscarlo
-    para saber que tan lejos esta de tu casa y memorizar el camino. Por lo tanto
-    tu objetivo es ir al gimnasio y volver para acordarte el camino para cuando vuelva
-    a abrir nuevamente'
+  m_Text: "Contexto:\nEst\xE1s en una ciudad nueva y no conoc\xE9s mucho sobre direcciones, pero ten\xE9s buena memoria. Tus padres te dijeron que encontraron un gimnasio cerca de tu casa, pero hoy est\xE1 cerrado. Sin embargo, quer\xE9s ir a buscarlo para saber qu\xE9 tan lejos est\xE1 de tu casa y memorizar el camino. Por lo tanto, tu objetivo es ir al gimnasio y volver, para acordarte el camino para cuando vuelva a abrir."
 --- !u!222 &1583051461
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -269663,10 +269778,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\r\xA1Felicidades por completar todos los desaf\xEDos del juego! Has demostrado
-    habilidad, perseverancia y determinaci\xF3n a lo largo de cada nivel. \xA1Eres
-    un verdadero maestro del codigo! Ahora, \xBFest\xE1s listo para enfrentar nuevos
-    desaf\xEDos o disfrutar del \xE9xito de tu victoria? \xA1Bravo!\nMuchas Gracias!!"
+  m_Text: "\r\xA1Felicidades por completar todos los desaf\xEDos del juego! Demostraste habilidad, perseverancia y determinaci\xF3n a lo largo de cada nivel. \xA1Sos un verdadero maestro del c\xF3digo! Ahora, \xBFest\xE1s listo para enfrentar nuevos desaf\xEDos o disfrutar del \xE9xito de tu victoria? \xA1Bravo!\n\xA1\xA1Muchas gracias!!"
 --- !u!222 &1608595108
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -273205,10 +273317,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Has completado el nivel con \xE9xito. \xA1Eres incre\xEDble! Ahora que
-    has dominado este desaf\xEDo, prep\xE1rate para enfrentar nuevos niveles que
-    te llevar\xE1n al l\xEDmite.. \xA1Estamos seguros de que est\xE1s a la altura!
-    \xA1Buena suerte en tu proximo desafio!"
+  m_Text: "Completaste el nivel con \xE9xito. \xA1Sos incre\xEDble! Ahora que dominaste este desaf\xEDo, preparate para enfrentar nuevos niveles que te van a llevar al l\xEDmite. \xA1Estamos seguros de que est\xE1s a la altura! \xA1Buena suerte en tu pr\xF3ximo desaf\xEDo!"
 --- !u!222 &1629034825
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -307406,7 +307515,6 @@ GameObject:
   - component: {fileID: 1829356462}
   - component: {fileID: 1829356461}
   - component: {fileID: 1829356460}
-  - component: {fileID: 1829356463}
   m_Layer: 0
   m_Name: XR Origin (1)
   m_TagString: Untagged
@@ -307461,18 +307569,6 @@ Transform:
   m_Father: {fileID: 665683143}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: -218.957, z: 0}
---- !u!114 &1829356463
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1829356459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6737bcb2507e50e418925c912fdefa7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1829456543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: d80c7433031fdee44bf3910c4b046ce7, type: 3}
@@ -368503,7 +368599,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Te faltaron evaluar bloques?
+  m_Text: "\xBFTe falt\xF3 evaluar bloques?"
 --- !u!224 &3037050480004558047
 RectTransform:
   m_ObjectHideFlags: 0
@@ -368848,13 +368944,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Bienvenidos al nivel inicial de este desafio.
-
-    Este es un desafio
-    irreversible, que significa?, que no se puede volver al nivel completado, es
-    decir no tiene posibilidad de retroceso. Cada nivel tiene su nivel de dificultad,
-    empezando desde facil a dificil y va a ir incrementando acorde al proceso de
-    avance. Exitos!'
+  m_Text: "Bienvenidos al nivel inicial de este desaf\xEDo.\nEste es un desaf\xEDo irreversible. \xBFQu\xE9 significa? Que no se puede volver a un nivel completado, es decir, no hay posibilidad de retroceso. Cada nivel tiene su propia dificultad, que va de f\xE1cil a dif\xEDcil y aumenta a medida que avanz\xE1s. \xA1\xC9xitos!"
 --- !u!224 &3037050480189456059
 RectTransform:
   m_ObjectHideFlags: 0
@@ -369010,7 +369100,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Regresar al Menu Principal
+  m_Text: "Regresar al men\xFA principal"
 --- !u!224 &3037050480272108873
 RectTransform:
   m_ObjectHideFlags: 0
@@ -369049,6 +369139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3037050480284185515}
   - component: {fileID: 3037050480284185514}
+  - component: {fileID: 1522628490}
   m_Layer: 0
   m_Name: GameRuntimeUI
   m_TagString: Untagged
@@ -369056,6 +369147,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1522628490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3037050480284185512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 125bd88f41786bf5682c24506520b76e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minDistance: 0.6
+  maxDistance: 2.5
+  pushPullSpeed: 1
+  stickDeadzone: 0.2
+  followSharpness: 15
 --- !u!114 &3037050480284185514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369173,19 +369281,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3037050480299548125}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3037050480901426092}
-        m_TargetAssemblyTypeName: Levels, Assembly-CSharp
-        m_MethodName: ChangeBuildingSceneDestroyingContext
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &3037050480299548123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369401,14 +369497,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Segun el codigo establecido no se pudo completar correctamente el programa,
-    verifica bien la logica del programa realizado para encontrar la falla al problema.
-    Para eso checkea bien la imagen del mapa para saber prescisamente cuantos bloques
-    necesitas para la correcta implementacion...
-
-    En caso de que no pudiste encontrar
-    la falla puedes restablecer la ejecucion del programa para volver a verificar
-    la logistica del mismo.'
+  m_Text: "Seg\xFAn el c\xF3digo establecido, no se pudo completar correctamente el programa. Verific\xE1 bien la l\xF3gica del programa realizado para encontrar la falla. Para eso, revis\xE1 bien la imagen del mapa para saber con precisi\xF3n cu\xE1ntos bloques necesit\xE1s para la implementaci\xF3n correcta...\nSi no pudiste encontrar la falla, pod\xE9s restablecer la ejecuci\xF3n del programa para volver a verificar su l\xF3gica."
 --- !u!224 &3037050480484216707
 RectTransform:
   m_ObjectHideFlags: 0
@@ -369652,7 +369741,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Editar Codigo
+  m_Text: "Editar c\xF3digo"
 --- !u!224 &3037050480601915423
 RectTransform:
   m_ObjectHideFlags: 0
@@ -370558,7 +370647,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Quieres volver al inicio? Todos los datos generados se perderan!
+  m_Text: "\xBFQuer\xE9s volver al inicio? \xA1Todos los datos generados se perder\xE1n!"
 --- !u!1 &3037050480998257962
 GameObject:
   m_ObjectHideFlags: 0
@@ -370610,8 +370699,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Esta es una representacion a nivel codigo del programa previamente realizado
-    en bloques
+  m_Text: "Esta es una representaci\xF3n a nivel de c\xF3digo del programa realizado previamente con bloques."
 --- !u!224 &3037050480998257965
 RectTransform:
   m_ObjectHideFlags: 0
@@ -371180,13 +371268,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Has completado el nivel con \xE9xito. \xA1Eres incre\xEDble! Ahora que
-    has dominado este desaf\xEDo, prep\xE1rate para enfrentar nuevos niveles que
-    te llevar\xE1n al l\xEDmite. Estos niveles adicionales presentar\xE1n desaf\xEDos
-    a\xFAn m\xE1s complejos y emocionantes, as\xED que aseg\xFArate de estar listo
-    para pensar con m\xE1s agudeza y superar cada obst\xE1culo con determinaci\xF3n.
-    \xA1Estamos seguros de que est\xE1s a la altura! \xA1Buena suerte en tu pr\xF3xima
-    aventura!"
+  m_Text: "Completaste el nivel con \xE9xito. \xA1Sos incre\xEDble! Ahora que dominaste este desaf\xEDo, preparate para enfrentar nuevos niveles que te van a llevar al l\xEDmite. Estos niveles adicionales van a presentar desaf\xEDos a\xFAn m\xE1s complejos y emocionantes, as\xED que asegurate de estar listo para pensar con m\xE1s agudeza y superar cada obst\xE1culo con determinaci\xF3n. \xA1Estamos seguros de que est\xE1s a la altura! \xA1Buena suerte en tu pr\xF3xima aventura!"
 --- !u!224 &3037050481225080326
 RectTransform:
   m_ObjectHideFlags: 0
@@ -371924,7 +372006,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Codigo
+  m_Text: "C\xF3digo"
 --- !u!224 &3037050481341807307
 RectTransform:
   m_ObjectHideFlags: 0
@@ -372004,7 +372086,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Codigo
+  m_Text: "C\xF3digo"
 --- !u!224 &3037050481357818385
 RectTransform:
   m_ObjectHideFlags: 0
@@ -373653,13 +373735,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'En este caso los limites del movimiento estan refenciados en el medio
-    de la calle, de igual forma usa los hidrantes rojos referencia un limite de movimiento.
-
-
-
-
-'
+  m_Text: "En este caso, los l\xEDmites del movimiento est\xE1n referenciados en el medio de la calle. De igual forma, us\xE1 los hidrantes rojos como referencia de un l\xEDmite de movimiento.\n\n\n\n"
 --- !u!222 &5058163466311393977
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -374155,7 +374231,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Derecha
+  m_text: "Rotar derecha"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -374303,8 +374379,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Si dejas las instrucciones sin apilar el programa no se va a ejecutar dado
-    a que no encuentra una unica instruccion principal
+  m_Text: "Si dej\xE1s las instrucciones sin apilar, el programa no se va a ejecutar, ya que no encuentra una \xFAnica instrucci\xF3n principal."
 --- !u!222 &5058163466495923516
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -374809,7 +374884,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Derecha
+  m_text: "Rotar derecha"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -375464,7 +375539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Izquierda
+  m_text: "Rotar izquierda"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -375747,8 +375822,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Se Encarga de efectuar un movimiento hacia adelante hasta el siguiente
-    delimitador
+  m_Text: "Se encarga de efectuar un movimiento hacia adelante hasta el siguiente delimitador."
 --- !u!222 &5058163467007008965
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -376054,8 +376128,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Para poder ejecutar un conjunto de instrucciones, se tiene que apilar las
-    instrucciones que se quiere ejecutar
+  m_Text: "Para poder ejecutar un conjunto de instrucciones, ten\xE9s que apilar las instrucciones que quer\xE9s ejecutar."
 --- !u!222 &5058163467231051694
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -376206,7 +376279,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Izquierda
+  m_text: "Rotar izquierda"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -376354,8 +376427,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Se Encarga de efectuar una rotacion de 90 grados sobre el mismo lugar,
-    hacia el lado especificado
+  m_Text: "Se encarga de efectuar una rotaci\xF3n de 90 grados sobre el mismo lugar, hacia el lado especificado."
 --- !u!222 &5058163467288467251
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -376583,7 +376655,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "El Bloque de c\xF3digo"
+  m_Text: "El bloque de c\xF3digo"
 --- !u!222 &5058163467336521240
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -376650,7 +376722,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Izquierda
+  m_text: "Rotar izquierda"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -377078,7 +377150,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotar Derecha
+  m_text: "Rotar derecha"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -377226,7 +377298,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "El Bloque de c\xF3digo"
+  m_Text: "El bloque de c\xF3digo"
 --- !u!222 &5058163467934339416
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -378237,8 +378309,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Esta es una guia simplificada explicada en los tutoriales iniciales del
-    juego
+  m_Text: "Esta es una gu\xEDa simplificada de lo explicado en los tutoriales iniciales del juego."
 --- !u!222 &7459363357851578426
 CanvasRenderer:
   m_ObjectHideFlags: 0

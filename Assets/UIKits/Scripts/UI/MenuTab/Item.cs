@@ -16,13 +16,17 @@ namespace VRUiKits.Utils
 
         void Awake()
         {
-            if (null == button && null != GetComponent<Button>())
+            // Corregido: la condición original registraba el error justamente cuando
+            // el botón SÍ estaba asignado (caía en el else).
+            if (null == button)
             {
                 button = GetComponent<Button>();
             }
-            else
+            if (null == button)
             {
-                Debug.LogError("Item requires button to be assigned");
+                Debug.LogError("Item requires button to be assigned", this);
+                enabled = false;
+                return;
             }
 
             image = GetComponent<Image>();

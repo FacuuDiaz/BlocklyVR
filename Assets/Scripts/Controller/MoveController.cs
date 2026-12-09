@@ -14,12 +14,23 @@ public class MoveController : MonoBehaviour
     public UnityEngine.Events.UnityEvent onTouchCanceled; // Event to trigger when touch is canceled
     public InputActionReference primary2DAxisAction; // Reference to the Primary2DAxis input action
 
-    private void Start()
+    // Métodos con nombre (no lambdas) para poder desuscribirlos en OnDisable.
+    private void OnEnable()
     {
-        activateButton.action.performed += OnActivate;
-        touchAction.action.canceled += context => OnTouchCanceled();
-        primary2DAxisAction.action.performed += context => OnPrimary2DAxisPerformed(context.ReadValue<Vector2>());
+        if (activateButton != null) activateButton.action.performed += OnActivate;
+        if (touchAction != null) touchAction.action.canceled += OnTouchCanceledCallback;
+        if (primary2DAxisAction != null) primary2DAxisAction.action.performed += OnPrimary2DAxisCallback;
     }
+
+    private void OnDisable()
+    {
+        if (activateButton != null) activateButton.action.performed -= OnActivate;
+        if (touchAction != null) touchAction.action.canceled -= OnTouchCanceledCallback;
+        if (primary2DAxisAction != null) primary2DAxisAction.action.performed -= OnPrimary2DAxisCallback;
+    }
+
+    private void OnTouchCanceledCallback(InputAction.CallbackContext context) => OnTouchCanceled();
+    private void OnPrimary2DAxisCallback(InputAction.CallbackContext context) => OnPrimary2DAxisPerformed(context.ReadValue<Vector2>());
 
 
     public void OnActivate(InputAction.CallbackContext obj){
@@ -36,7 +47,6 @@ public class MoveController : MonoBehaviour
         // Read the x and y values of the axis and use them as a tuple
         float x = Mathf.Round(axisValue.x);
         float y = Mathf.Round(axisValue.y);
-        //print($"Axis Value: ({x}, {y})")
         float xPositionDesired = position.x;
         float yPositionDesired = position.y;
         if (x == xPositionDesired && y == yPositionDesired)

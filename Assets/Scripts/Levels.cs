@@ -1,77 +1,54 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+// Navegación entre escenas, llamada desde botones de la UI.
+// El progreso dentro de TownScene se maneja con BuildPath.currentFinalLevel.
 public class Levels : MonoBehaviour
 {
-    public enum AllLevels { LEVEL_1, LEVEL_2 }
-    public static AllLevels CurrentLevel;
-
-    public static void SetCurrentLevel(int level = 1)
-    {
-        switch (level)
-        {
-            case 1:
-                CurrentLevel = AllLevels.LEVEL_1; break;
-            case 2:
-                CurrentLevel = AllLevels.LEVEL_2; break;
-        }
-    }
-
-    public void SetLevel1() { SetCurrentLevel(1); }
-    public void SetLevel2() { SetCurrentLevel(2); }
-
     private void DestroyContext()
     {
         GameObject dontDestroyOnLoadObjects = GameObject.FindGameObjectWithTag("Main");
-        Destroy(dontDestroyOnLoadObjects);
+        if (dontDestroyOnLoadObjects != null) Destroy(dontDestroyOnLoadObjects);
+    }
+
+    // Carga una escena solo si está en Build Settings; si no, deja un error claro
+    // en vez de la excepción genérica de SceneManager.
+    private static void LoadSceneSafe(string sceneName)
+    {
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError($"[Levels] La escena '{sceneName}' no está en File > Build Settings.");
+            return;
+        }
+        SceneManager.LoadScene(sceneName);
     }
 
     public void ChangeMainScene()
     {
-        SceneManager.LoadScene("Main");
+        LoadSceneSafe("Main");
     }
+
+    // Botón "Salir del tutorial" de FirstTutorialScene / SecondTutorialScene
+    // (está como override de un prefab ButtonPrimary).
     public void ChangeMainSceneDestroyingContext()
     {
         DestroyContext();
-        SceneManager.LoadScene("Main");
+        LoadSceneSafe("Main");
     }
+
     public void ChangeTownSceneDestroyingContext()
     {
         DestroyContext();
-        SceneManager.LoadScene("TownScene");
+        LoadSceneSafe("TownScene");
     }
 
     public void ChangeFirstTutorialScene()
     {
-        SceneManager.LoadScene("FirstTutorialScene");
+        LoadSceneSafe("FirstTutorialScene");
     }
 
     public void ChangeSecondTutorialScene()
     {
-        SceneManager.LoadScene("SecondTutorialScene");
-    }
-
-
-    public void ChangeLevelOne()
-    {
-        SceneManager.LoadScene("Level-1");
-    }
-    public void ChangeLevelTwo()
-    {
-        SceneManager.LoadScene("Level-2");
-    }
-
-    public void ChangeSceneOnLevel()
-    {
-        switch (CurrentLevel)
-        {
-            case AllLevels.LEVEL_1:
-                ChangeLevelOne();
-                break;
-            case AllLevels.LEVEL_2:
-                ChangeLevelTwo();
-                break;
-            default:
-                break;
-        }
+        LoadSceneSafe("SecondTutorialScene");
     }
 }

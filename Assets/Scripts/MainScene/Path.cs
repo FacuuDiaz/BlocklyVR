@@ -16,7 +16,7 @@ public class Path : MonoBehaviour
 
 
     private int indexActions = 0;
-    public enum State { IDLE, PLAYER_MUST_MOVE, PLAYER_MOVING, PLAYER_STOP_MOVING, PLAYER_MUST_ROTATE, PLAYER_ROTATING, PLAYER_STOP_ROTATING, STOPPED }
+    public enum State { IDLE, PLAYER_MUST_MOVE, PLAYER_MOVING, PLAYER_STOP_MOVING, PLAYER_MUST_ROTATE, PLAYER_ROTATING, PLAYER_STOP_ROTATING, STOPPED, FINISHED }
     public State state = State.IDLE;
 
     public enum ActionsAvailables { Stop, Move, TurnRight, TurnLeft }
@@ -61,18 +61,17 @@ public class Path : MonoBehaviour
 
     private ActionsAvailables GetAction()
     {
-        try
-        {
-            currentAction = Actions[indexActions];
-            indexActions++;
-            return currentAction;
-        }
-        catch
-        {
+        // Sin acciones: antes el catch se llamaba a sí mismo y terminaba en StackOverflow.
+        if (Actions == null || Actions.Length == 0)
+            return ActionsAvailables.Stop;
+
+        // Al terminar la lista se reinicia el recorrido (el auto del menú da vueltas en loop).
+        if (indexActions >= Actions.Length)
             ResetProgram();
-            return GetAction();
-            //return ActionsAvailables.Stop;
-        }
+
+        currentAction = Actions[indexActions];
+        indexActions++;
+        return currentAction;
     }
 
     private State NextAction()
@@ -93,10 +92,18 @@ public class Path : MonoBehaviour
 
     }
 
+    // Componentes cacheados: antes se buscaban con GetComponent en cada frame (10 autos en el menú).
+    private CarMovement Movement;
+    private CarRotation Rotation;
+
+    private void Awake()
+    {
+        Movement = GetComponent<CarMovement>();
+        Rotation = GetComponent<CarRotation>();
+    }
+
     private void NextState()
     {
-        CarMovement Movement = GetComponent<CarMovement>();
-        CarRotation Rotation = GetComponent<CarRotation>();
         switch (state)
         {
             case State.IDLE:
@@ -159,7 +166,7 @@ public class Path : MonoBehaviour
                 NextState();
                 break;
             case State.PLAYER_MOVING:
-                if (GetComponent<CarMovement>().state == CarMovement.State.IDLE)
+                if (Movement.state == CarMovement.State.IDLE)
                 {
                     NextState();
                 }
@@ -171,7 +178,7 @@ public class Path : MonoBehaviour
                 NextState();
                 break;
             case State.PLAYER_ROTATING:
-                if (GetComponent<CarRotation>().state == CarRotation.State.IDLE)
+                if (Rotation.state == CarRotation.State.IDLE)
                 {
                     NextState();
                 }
@@ -180,6 +187,10 @@ public class Path : MonoBehaviour
                 NextState();
                 break;
             case State.STOPPED:
+                // Pasar a FINISHED ANTES de invocar los eventos: antes se quedaba en STOPPED
+                // y OnComplete/OnFailed se disparaban en cada frame. Si un listener llama a
+                // ResetProgram (IDLE), ese valor se respeta.
+                state = State.FINISHED;
                 if (currentNode == finalNode)
                 {
                     OnComplete.Invoke();

@@ -53,21 +53,18 @@ namespace Intructions
 
         private void OnCollisionEnter(Collision other)
         {
-            //print("Entro en el trigger");
             if (!GOTrigger && (other.gameObject.layer == 6 || other.gameObject.layer == 7))
             {
                 GOTrigger = true;
+                try
+                { // try/finally: si algo falla, GOTrigger no queda trabado en true
                 int pos = GetComponent<Instruction>().position;
                 if (this.gameObject.layer==7 && pos == -1)
                 {
-                    print("Este script es ejecutado desde el: " + this.name);
-                    print("other: "+other.gameObject.name);
-                    print("this: "+this.name);
                     if (other.gameObject.layer == 6)
                     {
                         if (!EsHijoDe(gameObject, other.transform))
                         {
-                            print("entro al if");
                             MergeObjects(other.gameObject);
                         }
                     }
@@ -89,7 +86,6 @@ namespace Intructions
                                 MergeObjects(other.transform.parent.parent.gameObject);
                             else
                             {
-                                print("entro al else");
                                 MergeObjects(other.gameObject,false);
                                 this.gameObject.layer = 6;
                             }
@@ -114,7 +110,6 @@ namespace Intructions
                         {
                             if (other.gameObject.GetComponent<Instruction>().position == -1)
                             {
-                                print("entro al caso raro");
                                 MergeObjects(other.gameObject, false);
                                 this.gameObject.layer = 6;
                             }
@@ -130,7 +125,11 @@ namespace Intructions
                         }
                     }
                 }
-                GOTrigger = false;
+                }
+                finally
+                {
+                    GOTrigger = false;
+                }
                 finish = true;
             }
         }
@@ -151,6 +150,7 @@ namespace Intructions
             child.GetComponent<Instruction>().SetParent(parent);
             child.transform.SetParent(parentChild.transform);
             child.transform.localPosition = child.transform.localPosition + new Vector3(0f, pos, 0f);
+            SetLockPosition.SyncGrabScale(child.transform); // evita que el bloque agarrado se achique
         }
         private void MergeObjects(GameObject current, bool repositionate=true, GameObject other = null)
         {   
