@@ -1,12 +1,11 @@
 using System.Collections.Generic;
+using BlocklyVR.Program;
 using UnityEngine;
 
 public class BuildTutorialPath : MonoBehaviour
 {
     public GameObject player;
     public Transform resetNode;
-
-    private Transform GetInstructionParents(GameObject go) => go.transform.GetChild(1);
 
     public void BuildPlayerPath()
     {
@@ -19,30 +18,38 @@ public class BuildTutorialPath : MonoBehaviour
             return;
         }
 
-        var actions = new List<PathTutorialMovement.TutorialActionsAvailables>();
-        AddAction(actions, mainObject);
-
-        if (mainObject.transform.childCount > 1)
-        {
-            Transform children = GetInstructionParents(mainObject);
-            for (int index = 0; index < children.childCount; index++)
-                AddAction(actions, children.GetChild(index).gameObject);
-        }
-
-        PathTutorialMovement.TutorialActions = actions.ToArray();
+        List<ProgramNode> program = ProgramReader.Read(mainObject);
+        bool ok = ProgramCompiler.TryCompile(program,
+            out List<PathTutorialMovement.TutorialActionsAvailables> actions, out List<ProgramStep> steps, out string error,
+            node => Debug.LogWarning($"[BuildTutorialPath] Bloque '{node.Name}' no corresponde a ninguna instrucción; se ignora."));
+        if (!ok) Debug.LogWarning($"[BuildTutorialPath] {error}");
+        PathTutorialMovement.TutorialActions = actions.ToArray(); // vacía si hubo error: el programa no se ejecuta
+        if (ok) ProgramRun.Begin(ProgramRun.Runner.Tutorial, program, steps); else ProgramRun.Clear();
     }
 
-    private static void AddAction(List<PathTutorialMovement.TutorialActionsAvailables> actions, GameObject block)
+    // Pose del jugador al cargar la escena. Antes Reset lo llevaba a resetNode y
+    // solo cambiaba la posición: después de un desafío con giros quedaba en otro
+    // lugar y mirando para otro lado.
+    private Vector3 startPosition;
+    private Quaternion startRotation;
+    private bool hasStartPose;
+
+    private void Awake()
     {
-        if (InstructionNames.TryParse(block.name, out PathTutorialMovement.TutorialActionsAvailables action))
-            actions.Add(action);
-        else
-            Debug.LogWarning($"[BuildTutorialPath] Bloque '{block.name}' no corresponde a ninguna instrucción; se ignora.");
+        if (player == null) return;
+        startPosition = player.transform.position;
+        startRotation = player.transform.rotation;
+        hasStartPose = true;
     }
 
+    /// <summary>Vuelve a poner al jugador donde y como estaba al arrancar la escena.</summary>
     public void ResetPlayer()
     {
-        player.transform.position = resetNode.position;
+        if (player == null) return;
+        if (hasStartPose)
+            player.transform.SetPositionAndRotation(startPosition, startRotation);
+        else if (resetNode != null)
+            player.transform.position = resetNode.position;
     }
 
     public void ResetGlobalActionsMovements()

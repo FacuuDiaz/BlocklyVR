@@ -13,8 +13,9 @@ public static class InstructionNames
     public const string TurnLeft = "TurnLeft";
     public const string TurnRight = "TurnRight";
     public const string Stop = "Stop";
+    public const string Repeat = "Repeat";
 
-    /// <returns>Move, TurnLeft, TurnRight, Stop, o null si el nombre no es una instrucción.</returns>
+    /// <returns>Move, TurnLeft, TurnRight, Stop, Repeat, o null si el nombre no es una instrucción.</returns>
     public static string Normalize(string gameObjectName)
     {
         if (string.IsNullOrEmpty(gameObjectName)) return null;
@@ -35,6 +36,9 @@ public static class InstructionNames
             case "stop":
             case "detener":
                 return Stop;
+            case "repeat":
+            case "repetir":
+                return Repeat;
             default:
                 return null;
         }

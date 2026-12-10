@@ -6,6 +6,8 @@ public class Instruction : MonoBehaviour
 {
     public int position = -1;
     public GameObject parent;
+    // Secuencia donde está encastrado (Children de un bloque o Body de un Repetir). La completa BlockLayout.Place.
+    [System.NonSerialized] public Transform sequence;
     [SerializeField] private InputActionReference ActivateInstructions;
     [SerializeField] private InputActionReference EliminateInstruction;
     public static GameObject gameobjectGrabbed;
@@ -33,9 +35,9 @@ public class Instruction : MonoBehaviour
         GetComponent<SetLockPosition>().ChangeCollidersChildren();
         LockInstructionPosition script = GetComponent<LockInstructionPosition>();
         if (script != null) script.finish = true;
-        foreach (LockInstructionPosition s in transform.GetChild(1).gameObject.GetComponentsInChildren<LockInstructionPosition>()) { 
-            Destroy(s);
-        }
+        foreach (Transform sequence in BlockLayout.GetAllSequences(gameObject))
+            foreach (LockInstructionPosition s in sequence.GetComponentsInChildren<LockInstructionPosition>())
+                Destroy(s);
     }
 
     public void RepositionateInstructions()
@@ -45,32 +47,28 @@ public class Instruction : MonoBehaviour
 
     public void DeleteInstruction(InputAction.CallbackContext obj)
     {
-        try
+        // Todas las instancias reciben el evento; solo la instancia agarrada debe
+        // procesarlo. Si no, con N bloques el borrado (y el corrimiento de
+        // posiciones) se ejecutaba N veces.
+        if (gameobjectGrabbed == null || gameobjectGrabbed != gameObject) return;
+
+        Transform sequence = BlockLayout.SequenceOf(gameObject);
+        int posDeleted = position;
+        gameobjectGrabbed = null;
+
+        // Destroy recién se aplica al final del frame: se saca el bloque de la
+        // secuencia ahora para que no ocupe lugar al reacomodar los demás.
+        transform.SetParent(null, true);
+        Destroy(gameObject);
+
+        if (sequence == null || posDeleted < 0) return;
+        foreach (Transform block in BlockLayout.GetOrderedBlocks(sequence))
         {
-            // Todas las instancias reciben el evento; solo la instancia agarrada debe
-            // procesarlo. Si no, con N bloques el borrado (y el corrimiento de
-            // posiciones) se ejecutaba N veces.
-            if (gameobjectGrabbed == null || gameobjectGrabbed != gameObject) return;
-            GameObject parent = gameobjectGrabbed.GetComponent<Instruction>().parent;
-            int posDeleted = gameobjectGrabbed.GetComponent<Instruction>().position;
-            Destroy(gameobjectGrabbed);
-            gameobjectGrabbed = null;
-            if (parent == null) return;
-            Transform childs = parent.transform.GetChild(1);
-            Instruction[] positions = childs.GetComponentsInChildren<Instruction>();
-            foreach(Instruction block in positions)
-            {
-                if (block.position > posDeleted)
-                {
-                    block.position--;
-                    block.GetComponent<SetLockPosition>().PositioningInstruction();
-                }
-            }
+            Instruction instruction = block.GetComponent<Instruction>();
+            if (instruction != null && instruction.position > posDeleted)
+                instruction.position--;
         }
-        catch
-        {
-            // El bloque no tiene padre o hijos: no hay nada que reordenar.
-        }
+        BlockLayout.Relayout(sequence);
     }
 
     public void SetPosition(int pos)

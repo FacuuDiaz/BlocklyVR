@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BlocklyVR.Program;
 using UnityEngine;
 
 public class BuildPath : MonoBehaviour
@@ -17,8 +18,6 @@ public class BuildPath : MonoBehaviour
         new Vector3(-233f, -3.75f, 112f),
     };
 
-    private Transform GetInstructionParents(GameObject go) => go.transform.GetChild(1);
-
     // Hay un camino por nivel; con currentFinalLevel == 4 (pantalla de felicitaciones) no hay camino.
     private bool HasPathForCurrentLevel =>
         paths != null && currentFinalLevel >= 0 && currentFinalLevel < paths.transform.childCount;
@@ -32,25 +31,13 @@ public class BuildPath : MonoBehaviour
             return;
         }
 
-        var actions = new List<PathMovement.ActionsAvailables>();
-        AddAction(actions, mainObject);
-
-        if (mainObject.transform.childCount > 1)
-        {
-            Transform children = GetInstructionParents(mainObject);
-            for (int index = 0; index < children.childCount; index++)
-                AddAction(actions, children.GetChild(index).gameObject);
-        }
-
-        PathMovement.Actions = actions.ToArray();
-    }
-
-    private static void AddAction(List<PathMovement.ActionsAvailables> actions, GameObject block)
-    {
-        if (InstructionNames.TryParse(block.name, out PathMovement.ActionsAvailables action))
-            actions.Add(action);
-        else
-            Debug.LogWarning($"[BuildPath] Bloque '{block.name}' no corresponde a ninguna instrucción; se ignora.");
+        List<ProgramNode> program = ProgramReader.Read(mainObject);
+        bool ok = ProgramCompiler.TryCompile(program,
+            out List<PathMovement.ActionsAvailables> actions, out List<ProgramStep> steps, out string error,
+            node => Debug.LogWarning($"[BuildPath] Bloque '{node.Name}' no corresponde a ninguna instrucción; se ignora."));
+        if (!ok) Debug.LogWarning($"[BuildPath] {error}");
+        PathMovement.Actions = actions.ToArray(); // vacía si hubo error: el programa no se ejecuta
+        if (ok) ProgramRun.Begin(ProgramRun.Runner.Levels, program, steps); else ProgramRun.Clear();
     }
 
     public void ResetPlayerPath(GameObject player)

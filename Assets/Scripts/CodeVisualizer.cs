@@ -1,4 +1,4 @@
-using System.Text;
+using BlocklyVR.Program;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,24 +28,6 @@ public class CodeVisualizer : MonoBehaviour
 
         if (text == null) return;
 
-        var content = new StringBuilder("Program Main() {\n");
-        if (blocks != null)
-        {
-            AppendLine(content, blocks.name);
-            if (blocks.transform.childCount > 1)
-            {
-                Transform children = blocks.transform.GetChild(1);
-                for (int i = 0; i < children.childCount; i++)
-                    AppendLine(content, children.GetChild(i).name);
-            }
-        }
-        content.Append("}");
-        text.text = content.ToString();
-    }
-
-    private static void AppendLine(StringBuilder sb, string gameObjectName)
-    {
-        string name = InstructionNames.Normalize(gameObjectName) ?? gameObjectName.Split('(')[0].Trim();
-        sb.Append('\t').Append(name).Append("();\n");
+        text.text = ProgramCompiler.ToCode(ProgramReader.Read(blocks));
     }
 }

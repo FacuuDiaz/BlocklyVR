@@ -32,6 +32,7 @@ public static class StaticStateReset
         // Ejecución del programa (TownScene)
         PathMovement.state = PathMovement.State.IDLE;
         PathMovement.Actions = new PathMovement.ActionsAvailables[25];
+        PathMovement.ExecutingIndex = -1;
         PlayerMovement.state = PlayerMovement.State.STOP_MOVEMENT;
         PlayerMovement.targetPoint = null;
         PlayerMovement.moving = false;
@@ -43,6 +44,10 @@ public static class StaticStateReset
         // Tutoriales
         PathTutorialMovement.state = PathTutorialMovement.State.IDLE;
         PathTutorialMovement.TutorialActions = new PathTutorialMovement.TutorialActionsAvailables[5];
+        PathTutorialMovement.ExecutingIndex = -1;
+
+        // Panel de ejecución
+        ProgramRun.Clear();
 
         // Bloques de código (CodeBlockBundle)
         Instruction.gameobjectGrabbed = null;

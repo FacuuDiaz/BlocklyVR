@@ -19,6 +19,8 @@ public class PathMovement : MonoBehaviour
     public UnityEvent OnTerminated;
 
     private int indexActions = 0;
+    // Índice de la acción que se está ejecutando (-1 si todavía no arrancó). Lo usa el panel de ejecución.
+    public static int ExecutingIndex = -1;
     public enum State { IDLE, PLAYER_MUST_MOVE, PLAYER_MOVING, PLAYER_STOP_MOVING, PLAYER_MUST_ROTATE, PLAYER_ROTATING, PLAYER_STOP_ROTATING, STOPPED, FINISHED }
     public static State state = State.IDLE;
 
@@ -57,6 +59,7 @@ public class PathMovement : MonoBehaviour
     public void ResetProgram()
     {
         indexActions = 0;
+        ExecutingIndex = -1;
         state = State.IDLE;
         orientation = 0;
         currentNode = initialNode;
@@ -86,6 +89,7 @@ public class PathMovement : MonoBehaviour
         {
             currentAction = Actions[indexActions];
             indexActions++;
+            ExecutingIndex = indexActions - 1;
             return currentAction;
 
         }
